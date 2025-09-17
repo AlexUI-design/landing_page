@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.flockit.com.ar)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlockIT - Innovación en Insurtech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1B5E96;
+            --primary-blue-dark: #144A75;
+            --primary-blue-light: #3A7BC8;
+            --secondary-orange: #F39C12;
+            --accent-orange: #E67E22;
+            --accent-green: #27AE60;
+            --text-dark: #212529;
+            --text-gray: #6C757D;
+            --text-light: #ADB5BD;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8F9FA;
+            --bg-gray: #E9ECEF;
+            --border-light: #DEE2E6;
+            --border-medium: #CED4DA;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --gradient-primary: linear-gradient(135deg, #1B5E96 0%, #144A75 100%);
+            --gradient-orange: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+        }
+
+        body {
+            font-family: 'Source Sans Pro', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(27, 94, 150, 0.1);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(27, 94, 150, 0.08) 0%, rgba(243, 156, 18, 0.08) 100%);
+            clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+            line-height: 1.1;
+        }
+
+        .hero .highlight {
+            color: var(--primary-blue);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .cta-button:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            margin-left: 16px;
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--bg-white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 32px 24px;
+            background: var(--bg-white);
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(27, 94, 150, 0.08);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(27, 94, 150, 0.12);
+            border-color: var(--primary-blue-light);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(27, 94, 150, 0.1);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(27, 94, 150, 0.15);
+            border-color: var(--primary-blue-light);
+        }
+
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(27, 94, 150, 0.1) 0%, rgba(243, 156, 18, 0.1) 100%);
+        }
+
+        .card-content {
+            padding: 32px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .card-button {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .card-button:hover {
+            color: var(--primary-blue-dark);
+        }
+
+        .card-button::after {
+            content: '→';
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .card-button:hover::after {
+            transform: translateX(4px);
+        }
+
+        /* Metrics Section */
+        .metrics-section {
+            background: var(--bg-light);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .metric-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .metric-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .metric-label {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .metric-description {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* News Section */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .news-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+
+        .news-content {
+            padding: 32px;
+        }
+
+        .news-date {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+        }
+
+        .news-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .news-description {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .news-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .news-link:hover {
+            color: var(--primary-blue-dark);
+        }
+
+        /* Partners Section */
+        .partners-section {
+            background: var(--bg-light);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+            perspective: 1000px;
+        }
+        
+        .partner-card {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+        
+        .partner-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 16px;
+        }
+        
+        .partner-card:hover .partner-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .partner-card-front, .partner-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .partner-card-front {
+            background: var(--bg-white);
+        }
+
+        .partner-card-back {
+            background: var(--gradient-primary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .partner-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--primary-blue);
+        }
+
+        .partner-card-back .partner-icon {
+            color: white;
+        }
+
+        .partner-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .partner-card-back .partner-name {
+            color: white;
+        }
+
+        .partner-description {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .partner-card-back .partner-description {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .partner-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .partner-card-back .partner-link {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .partner-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 24px;
+            padding: 80px 48px;
+            margin: 80px 0;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .final-cta p {
+            font-size: 1.125rem;
+            margin-bottom: 32px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta .cta-button {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        .final-cta .cta-button:hover {
+            background: var(--bg-light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #212529;
+            color: white;
+            padding: 48px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 32px;
+            color: var(--text-light);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 2rem 0;
+                min-height: 90vh;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            section {
+                padding: 48px 0;
+            }
+
+            .final-cta {
+                padding: 48px 24px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <a href="#" class="logo">FlockIT</a>
+            <ul class="nav-links">
+                <li><a href="#casos">Casos de Uso</a></li>
+                <li><a href="#metricas">Métricas</a></li>
+                <li><a href="#novedades">Novedades</a></li>
+                <li><a href="#socios">Socios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <h1>Transformamos el futuro de los <span class="highlight">seguros</span> con tecnología inteligente</h1>
+                <p>Desarrollamos soluciones innovadoras que revolucionan la experiencia del cliente y optimizan los procesos en el ecosistema asegurador argentino.</p>
+                <div>
+                <a href="#casos" class="cta-button">
+                    <span>Explorar casos de uso</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </a>
+                    <a href="#contacto" class="cta-button secondary">Contactar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Proyectos Insurtech</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Clientes Activos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2M+</div>
+                    <div class="stat-label">Pólizas Procesadas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">45%</div>
+                    <div class="stat-label">Reducción en Tiempos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos de Uso Section -->
+    <section id="casos">
+        <div class="container">
+            <div class="section-header">
+        <h2 class="section-title">Casos de Uso y Clientes</h2>
+        <p class="section-subtitle">Soluciones reales para desafíos reales en el mundo de los seguros</p>
+            </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                    <div class="card-image" style="background-image: url('images/seguros-vehiculares.jpg');"></div>
+                <div class="card-content">
+                    <h3>Plataforma de Seguros Vehiculares</h3>
+                    <p>Reducción del tiempo de emisión de pólizas de 24 horas a 15 minutos con integración en tiempo real a registros automotores.</p>
+                    <a href="#contacto" class="card-button">Conocer más</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                    <div class="card-image" style="background-image: url('images/gestion-siniestros.jpg');"></div>
+                <div class="card-content">
+                    <h3>App de Gestión de Siniestros</h3>
+                    <p>Reporte de siniestros con IA para evaluación automática de daños y estimación precisa de costos en segundos.</p>
+                    <a href="#contacto" class="card-button">Conocer más</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                    <div class="card-image" style="background-image: url('images/salud-digital.jpg');"></div>
+                <div class="card-content">
+                    <h3>Sistema de Salud Digital</h3>
+                    <p>Conexión entre aseguradoras, prestadores y pacientes, reduciendo costos administrativos en un 35%.</p>
+                    <a href="#contacto" class="card-button">Conocer más</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                    <div class="card-image" style="background-image: url('images/hogar-inteligente.jpg');"></div>
+                <div class="card-content">
+                    <h3>Seguros de Hogar Inteligentes</h3>
+                    <p>Integración de sensores IoT para prevención de siniestros y ajuste dinámico de primas según riesgo real.</p>
+                    <a href="#contacto" class="card-button">Conocer más</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                    <div class="card-image" style="background-image: url('images/vida-retiro.jpg');"></div>
+                <div class="card-content">
+                    <h3>Portal de Vida y Retiro</h3>
+                    <p>Contratación 100% digital de seguros de vida con calculadoras actuariales avanzadas y seguimiento en tiempo real.</p>
+                    <a href="#contacto" class="card-button">Conocer más</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                    <div class="card-image" style="background-image: url('images/gestion-siniestros.jpg');"></div>
+                <div class="card-content">
+                    <h3>API Gateway Insurtech</h3>
+                    <p>Integración segura y escalable de múltiples servicios de terceros para aseguradoras.</p>
+                    <a href="#contacto" class="card-button">Conocer más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Métricas Section -->
+    <section id="metricas" class="metrics-section">
+        <div class="container">
+            <div class="section-header">
+        <h2 class="section-title">Métricas y Resultados</h2>
+        <p class="section-subtitle">Impacto medible en la transformación digital del sector asegurador</p>
+            </div>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-number">85%</div>
+                <div class="metric-label">Reducción en Tiempo de Procesamiento</div>
+                <div class="metric-description">Optimización de procesos manuales mediante automatización inteligente</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-number">92%</div>
+                <div class="metric-label">Satisfacción del Cliente</div>
+                <div class="metric-description">NPS promedio en todas las implementaciones realizadas</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-number">40%</div>
+                <div class="metric-label">Reducción en Costos Operativos</div>
+                <div class="metric-description">Ahorro promedio en gastos administrativos de nuestros clientes</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-number">99.8%</div>
+                <div class="metric-label">Uptime de Sistemas</div>
+                <div class="metric-description">Disponibilidad garantizada con arquitectura cloud-native</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Novedades Section -->
+    <section id="novedades">
+        <div class="container">
+            <div class="section-header">
+        <h2 class="section-title">Novedades y Artículos</h2>
+        <p class="section-subtitle">Mantente al día con las últimas tendencias y insights del sector</p>
+            </div>
+        
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-image">
+                        <img src="images/flockathon-2025.jpg" alt="Flockathon 2025">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">15 Agosto 2024</div>
+                    <h3 class="news-title">#Flockathon2025: Impulsando la innovación en Agtech</h3>
+                        <p class="news-description">Descubre cómo el mayor hackatón de innovación abierta está revolucionando la industria aseguradora con soluciones tecnológicas para el agro.</p>
+                    <a href="https://www.linkedin.com/posts/flockitok_flockathon2025-flockathon2025-agtech-activity-7370820811160563712-GIoI?utm_source=share&utm_medium=member_desktop&rcm=ACoAABgfZPMBw7A1fvC2R7z2wJEnOJ1Ku-WDs6Y" target="_blank" class="news-link">Leer en LinkedIn →</a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-image">
+                        <img src="images/encuesta-insurtech.jpg" alt="Encuesta Insurtech">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">28 Julio 2024</div>
+                    <h3 class="news-title">Resultados de la encuesta sobre el ecosistema Insurtech</h3>
+                        <p class="news-description">Conoce las conclusiones clave sobre las tendencias y desafíos actuales en el ecosistema de seguros según nuestra encuesta a líderes del sector.</p>
+                    <a href="https://www.linkedin.com/posts/flockitok_encuesta-estos-fueron-los-resultados-del-activity-7361746684659281920-Ua8A?utm_source=share&utm_medium=member_desktop&rcm=ACoAABgfZPMBw7A1fvC2R7z2wJEnOJ1Ku-WDs6Y" target="_blank" class="news-link">Leer en LinkedIn →</a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-image">
+                        <img src="images/praiia-ia.jpg" alt="PRAIIA IA">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">10 Julio 2024</div>
+                    <h3 class="news-title">Presentamos PRAIIA: IA para experiencias digitales excepcionales</h3>
+                        <p class="news-description">Descubre cómo nuestra nueva solución de IA está transformando la experiencia del cliente en el sector asegurador con interacciones más inteligentes y personalizadas.</p>
+                    <a href="https://www.linkedin.com/posts/flockitok_presentamos-praiia-ia-para-experiencias-activity-7361060009117392896-WvaY?utm_source=share&utm_medium=member_desktop&rcm=ACoAABgfZPMBw7A1fvC2R7z2wJEnOJ1Ku-WDs6Y" target="_blank" class="news-link">Leer en LinkedIn →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Socios Section -->
+    <section id="socios" class="partners-section">
+        <div class="container">
+            <div class="section-header">
+        <h2 class="section-title">Asociaciones y Colaboraciones</h2>
+        <p class="section-subtitle">Trabajamos junto a las principales organizaciones del ecosistema asegurador</p>
+        </div>
+        
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">BBVA Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">BBVA Seguros</div>
+                            <div class="partner-description">Soluciones integrales en seguros</div>
+                            <a href="https://www.bbvaseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🛡️</div>
+                            <div class="partner-name">Beneficio Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🛡️</div>
+                            <div class="partner-name">Beneficio Seguros</div>
+                            <div class="partner-description">Seguros a tu medida</div>
+                            <a href="https://www.beneficioweb.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏛️</div>
+                            <div class="partner-name">CNP Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏛️</div>
+                            <div class="partner-name">CNP Seguros</div>
+                            <div class="partner-description">Seguridad con tradición</div>
+                            <a href="https://www.meridianoseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🔹</div>
+                            <div class="partner-name">Experta Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🔹</div>
+                            <div class="partner-name">Experta Seguros</div>
+                            <div class="partner-description">Expertos en lo que importa</div>
+                            <a href="https://www.experta.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏢</div>
+                            <div class="partner-name">Federación Patronal</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏢</div>
+                            <div class="partner-name">Federación Patronal</div>
+                            <div class="partner-description">Seguridad que perdura</div>
+                            <a href="https://www.fedpat.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">Galicia Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">Galicia Seguros</div>
+                            <div class="partner-description">Juntos, un paso adelante</div>
+                            <a href="https://www.galiciaseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏢</div>
+                            <div class="partner-name">Grupo San Cristóbal</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏢</div>
+                            <div class="partner-name">Grupo San Cristóbal</div>
+                            <div class="partner-description">Soluciones aseguradoras</div>
+                            <a href="https://www.gruposancristobal.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🛡️</div>
+                            <div class="partner-name">HDI Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🛡️</div>
+                            <div class="partner-name">HDI Seguros</div>
+                            <div class="partner-description">Seguridad integral</div>
+                            <a href="https://www.hdiseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">Hipotecario Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">Hipotecario Seguros</div>
+                            <div class="partner-description">Protegiendo lo que más querés</div>
+                            <a href="https://www.hipotecario.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">❤️</div>
+                            <div class="partner-name">Life Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">❤️</div>
+                            <div class="partner-name">Life Seguros</div>
+                            <div class="partner-description">Protegiendo tu vida</div>
+                            <a href="https://www.lifeseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏢</div>
+                            <div class="partner-name">Mercantil Andina</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏢</div>
+                            <div class="partner-name">Mercantil Andina</div>
+                            <div class="partner-description">Seguridad confiable</div>
+                            <a href="https://www.mercantilandina.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🔹</div>
+                            <div class="partner-name">Meridional Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🔹</div>
+                            <div class="partner-name">Meridional Seguros</div>
+                            <div class="partner-description">Seguridad en acción</div>
+                            <a href="https://www.meridionalseguros.seg.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">Nación Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">Nación Seguros</div>
+                            <div class="partner-description">Seguridad que crece con vos</div>
+                            <a href="https://www.nacionseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🛡️</div>
+                            <div class="partner-name">Orbis Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🛡️</div>
+                            <div class="partner-name">Orbis Seguros</div>
+                            <div class="partner-description">Soluciones a tu medida</div>
+                            <a href="https://www.orbis.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏛️</div>
+                            <div class="partner-name">Parque Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏛️</div>
+                            <div class="partner-name">Parque Seguros</div>
+                            <div class="partner-description">Protegiendo lo que más querés</div>
+                            <a href="https://www.parqueseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🔵</div>
+                            <div class="partner-name">Provincia Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🔵</div>
+                            <div class="partner-name">Provincia Seguros</div>
+                            <div class="partner-description">Cerca tuyo, cerca de lo que importa</div>
+                            <a href="https://www.provinciaseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">Santander Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🏦</div>
+                            <div class="partner-name">Santander Seguros</div>
+                            <div class="partner-description">Contigo en lo importante</div>
+                            <a href="https://www.santander.com.ar/banco/online/seguros" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🔹</div>
+                            <div class="partner-name">Sancor Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🔹</div>
+                            <div class="partner-name">Sancor Seguros</div>
+                            <div class="partner-description">Juntos protegemos lo que más querés</div>
+                            <a href="https://www.sancorseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🛡️</div>
+                            <div class="partner-name">Triunfo Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🛡️</div>
+                            <div class="partner-name">Triunfo Seguros</div>
+                            <div class="partner-description">Seguridad que suma</div>
+                            <a href="https://www.triunfoseguros.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                    </div>
+                </div>
+            </div>
+            
+                <div class="partner-card">
+                    <div class="partner-card-inner">
+                        <div class="partner-card-front">
+                            <div class="partner-icon">🔹</div>
+                            <div class="partner-name">Zürich Seguros</div>
+                    </div>
+                        <div class="partner-card-back">
+                            <div class="partner-icon">🔹</div>
+                            <div class="partner-name">Zürich Seguros</div>
+                            <div class="partner-description">Por un futuro más seguro</div>
+                            <a href="https://www.zurich.com.ar/" target="_blank" class="partner-link">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contacto">
+        <div class="container">
+        <div class="final-cta">
+            <h2>¿Listo para transformar tu aseguradora?</h2>
+            <p>Conversemos sobre cómo podemos ayudarte a innovar y crecer en el mercado digital de seguros.</p>
+            <a href="#" class="cta-button">
+                <span>Iniciar conversación</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">FlockIT</div>
+                <ul class="footer-links">
+                    <li><a href="#casos">Casos de Uso</a></li>
+                    <li><a href="#metricas">Métricas</a></li>
+                    <li><a href="#novedades">Novedades</a></li>
+                    <li><a href="#socios">Socios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+            <p>&copy; 2024 FlockIT. Transformando el futuro de los seguros con tecnología inteligente.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation for metrics
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.metric-number, .stat-number');
+                    counters.forEach(counter => {
+                        const text = counter.textContent;
+                        const target = parseInt(text.replace(/[^\d]/g, ''));
+                        let current = 0;
+                        const increment = target / 50;
+                        
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                counter.textContent = Math.ceil(current) + (text.includes('%') ? '%' : text.includes('+') ? '+' : text.includes('M') ? 'M+' : '');
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = text;
+                            }
+                        };
+                        
+                        updateCounter();
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe metrics and stats sections
+        const metricsSection = document.querySelector('#metricas');
+        const statsSection = document.querySelector('.stats-section');
+        
+        if (metricsSection) {
+            observer.observe(metricsSection);
+        }
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Add fade-in animation to elements on scroll
+        const fadeElements = document.querySelectorAll('.card, .news-card, .partner-card');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            fadeObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
